@@ -16,6 +16,9 @@ source:
 build:
   skip: true  # [not linux]
   skip: true  # [cuda_compiler_version == "None"]
+  # unidock_tools declares requires-python >=3.10,<3.13; skip newer interpreters
+  # until upstream widens support (dptech-corp/Uni-Dock).
+  skip: true  # [py>=313]
   script: |
     cd unidock_tools
     pip install . -vv
