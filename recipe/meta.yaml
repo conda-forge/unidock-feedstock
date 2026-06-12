@@ -8,6 +8,10 @@ package:
 source:
   url: https://github.com/dptech-corp/Uni-Dock/archive/refs/tags/{{ version }}.tar.gz
   sha256: f625819c0c102eb2fd6bb7fd8ef81437ff1bdd13db87eefe210904b329934c3f
+  patches:
+    # nvcc cannot compile Boost.Math's GPU headers (Boost >= 1.87); replace
+    # boost::math::quaternion with an in-tree type. Upstream: dptech-corp/Uni-Dock#200
+    - 0001-fix-boost-math-quaternion-nvcc.patch
 
 build:
   skip: true  # [not linux]
