@@ -12,13 +12,13 @@ source:
     # nvcc cannot compile Boost.Math's GPU headers (Boost >= 1.87); replace
     # boost::math::quaternion with an in-tree type. Upstream: dptech-corp/Uni-Dock#200
     - 0001-fix-boost-math-quaternion-nvcc.patch
+    # widen unidock_tools requires-python to >=3.10 (build py3.13/3.14).
+    # Upstream: dptech-corp/Uni-Dock#201
+    - 0002-widen-requires-python.patch
 
 build:
   skip: true  # [not linux]
   skip: true  # [cuda_compiler_version == "None"]
-  # unidock_tools declares requires-python >=3.10,<3.13; skip newer interpreters
-  # until upstream widens support (dptech-corp/Uni-Dock).
-  skip: true  # [py>=313]
   script: |
     cd unidock_tools
     pip install . -vv
@@ -30,7 +30,7 @@ build:
     make unidock -j$CPU_COUNT
     make install
   string: cuda{{ cuda_compiler_version | replace('.', '') }}_h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}
-  number: 0
+  number: 1
 
 requirements:
   build:
