@@ -8,8 +8,6 @@ package:
 source:
   url: https://github.com/dptech-corp/Uni-Dock/archive/refs/tags/{{ version }}.tar.gz
   sha256: f625819c0c102eb2fd6bb7fd8ef81437ff1bdd13db87eefe210904b329934c3f
-  patches:
-    - 0001-fix-boost-path.patch
 
 build:
   skip: true  # [not linux]
@@ -61,9 +59,9 @@ about:
   home: https://github.com/dptech-corp/Uni-Dock
   doc_url: https://github.com/dptech-corp/Uni-Dock
   dev_url: https://github.com/dptech-corp/Uni-Dock
-  license: LGPL-3.0-only
-  license_family: LGPL
-  license_file: unidock/LICENSE
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE
   summary: A GPU-accelerated molecular docking program
   description: >
     Uni-Dock is a GPU-accelerated molecular docking program developed by DP Technology. It supports various scoring functions including vina, vinardo, and ad4. Uni-Dock achieves more than 1000-fold speed-up on V100 GPU with high-accuracy, compared with the AutoDock Vina running in single CPU core. The paper has been accepted
