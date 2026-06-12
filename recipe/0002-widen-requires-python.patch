@@ -1,0 +1,29 @@
+From cedc539b2fbd112d4c613ddf70891cbeaae7d07f Mon Sep 17 00:00:00 2001
+From: Chun Cai <chucai@nvidia.com>
+Date: Fri, 12 Jun 2026 12:52:24 +0800
+Subject: [PATCH] unidock_tools: widen requires-python to >=3.10 (support
+ 3.13/3.14)
+
+The <3.13 cap was conservative. Verified on conda-forge deps for Python 3.13
+and 3.14: dependency solve, pip install, and 'unidocktools --help' all succeed.
+Drop the upper bound so the conda-forge package builds for current interpreters.
+---
+ unidock_tools/pyproject.toml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/unidock_tools/pyproject.toml b/unidock_tools/pyproject.toml
+index eef0a80..fb69bbd 100644
+--- a/unidock_tools/pyproject.toml
++++ b/unidock_tools/pyproject.toml
+@@ -15,7 +15,7 @@ authors = [
+ ]
+ description = "Several docking-related applications based on Uni-Dock."
+ readme = "README.md"
+-requires-python = ">=3.10,<3.13"
++requires-python = ">=3.10"
+ dependencies = [
+     "rdkit",
+     "networkx",
+-- 
+2.50.1 (Apple Git-155)
+
